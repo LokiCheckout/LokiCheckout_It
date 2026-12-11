@@ -9,4 +9,12 @@
         <target name="loki-checkout.billing.address.telephone"/>
         <target name="loki-checkout.billing.address.vat_id"/>
     </component>
+
+    <component name="loki-checkout.shipping.address.vat_id">
+        <validator name="it_vat_id"/>
+    </component>
+
+    <component name="loki-checkout.billing.address.vat_id">
+        <validator name="it_vat_id"/>
+    </component>
 </components>

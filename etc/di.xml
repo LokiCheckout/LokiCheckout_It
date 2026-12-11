@@ -7,4 +7,12 @@
             </argument>
         </arguments>
     </type>
+
+    <type name="Loki\Components\Validator\ValidatorRegistry">
+        <arguments>
+            <argument name="validators" xsi:type="array">
+                <item name="it_vat_id" xsi:type="object">LokiCheckout\It\Validator\ItalianVatIdValidator</item>
+            </argument>
+        </arguments>
+    </type>
 </config>
