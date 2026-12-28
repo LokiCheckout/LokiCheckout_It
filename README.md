@@ -12,7 +12,7 @@
 <!-- badges.specs.end -->
 
 
-**This Magento 2 module is an add-on package for adding some settings that feel good for the Italian market. Note that it is not required. It changes a couple of field labels, adds placeholders and input masks, and adds a grid `italy` variation of the default grid layout. All of this can also be defined in a custom project-specific module.**
+**This optional Loki Checkout add-on adapts billing and shipping address forms for Italy. It adds Italian address labels and input masks, an `italy` variation of the default grid, and support for entering a Partita IVA or Codice Fiscale in the address VAT field.**
 
 ## Installation
 Install this package via composer:
@@ -25,6 +25,17 @@ Next, enable this module:
 bin/magento module:enable LokiCheckout_It
 ```
 
+## Italian address and tax identifiers
+
+The address layout and masks follow the selected country independently for shipping and billing. The Italian labels are translated when the store view uses `it_IT`.
+
+Set **Number of Lines in a Street Address** (`customer/address/street_lines`) to `3` to show separate fields for street name, house number, and addition. The CAP mask keeps up to five digits; it does not verify that a CAP belongs to the city entered.
+
+Enable **Show VAT Number** (`customer/address/taxvat_show`) to display the address VAT field. For Italy it accepts an 11-digit Partita IVA, with or without the `IT` prefix, or a 16-character Codice Fiscale, including omocodia variants. The add-on itself checks the format, not check digits or registration status.
+
+Leave Magento's native automatic VAT group assignment (`customer/create_account/auto_group_assign`) disabled when using the VAT field for personal tax codes. Magento's native validation does not distinguish a Codice Fiscale from a business VAT number.
+
+The add-on does not generate Italian electronic invoices or collect SDI recipient codes or PEC addresses.
 
 ## Current status
 
