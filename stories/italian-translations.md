@@ -18,3 +18,4 @@ status: complete
 
 ## Tests
 - `Test/Integration/I18n/TranslationTest.php`
+- `Test/Integration/Layout/ItalianAddressFieldsTest.php` verifies the rendered labels on both address forms.

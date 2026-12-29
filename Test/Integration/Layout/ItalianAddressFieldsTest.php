@@ -7,6 +7,8 @@ use Loki\Components\Util\Controller\LayoutLoader;
 use LokiCheckout\Core\Config\Config;
 use LokiCheckout\Core\ViewModel\CheckoutState;
 use Magento\Checkout\Model\Session as CheckoutSession;
+use Magento\Framework\App\Area;
+use Magento\Framework\TranslateInterface;
 use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Framework\View\LayoutInterface;
 use Magento\Quote\Api\CartRepositoryInterface;
@@ -40,6 +42,53 @@ class ItalianAddressFieldsTest extends TestCase
         $layout = $this->getLayout('IT', 'IT');
         $this->assertItalianFields($layout, 'shipping');
         $this->assertItalianFields($layout, 'billing');
+    }
+
+    #[ConfigFixture('customer/address/street_lines', '3', 'store', 'default')]
+    #[ConfigFixture('customer/address/taxvat_show', 'opt', 'store', 'default')]
+    #[ConfigFixture('general/locale/code', 'it_IT', 'store', 'default')]
+    #[ConfigFixture('loki_checkout/fields/hide_region_when_optional', '0', 'store', 'default')]
+    #[ConfigFixture('loki_checkout/general/theme', 'onestep', 'store', 'default')]
+    public function testItalianLabelsAreRendered(): void
+    {
+        $translate = Bootstrap::getObjectManager()->get(TranslateInterface::class);
+        $originalLocale = $translate->getLocale();
+        $translate->setLocale('it_IT');
+        $translate->loadData(Area::AREA_FRONTEND, true);
+
+        try {
+            $layout = $this->getLayout('IT', 'IT');
+            $labels = [
+                'street0' => 'Indirizzo',
+                'street1' => 'Civico',
+                'street2' => 'Interno',
+                'postcode' => 'CAP',
+                'region' => 'Provincia',
+                'vat_id' => 'Partita IVA o Codice Fiscale',
+            ];
+            foreach (['shipping', 'billing'] as $addressType) {
+                foreach ($labels as $field => $expectedLabel) {
+                    $block = $this->getBlock($layout, $addressType, $field);
+                    $document = new \DOMDocument();
+                    $document->loadHTML(
+                        '<meta charset="UTF-8">'.$block->toHtml(),
+                        LIBXML_NOERROR | LIBXML_NOWARNING
+                    );
+                    $renderedLabels = [];
+                    foreach ($document->getElementsByTagName('label') as $label) {
+                        $renderedLabels[] = trim(rtrim(trim($label->textContent), '*'));
+                    }
+                    $this->assertContains(
+                        $expectedLabel,
+                        $renderedLabels,
+                        $block->getNameInLayout().' rendered labels: '.implode(', ', $renderedLabels)
+                    );
+                }
+            }
+        } finally {
+            $translate->setLocale($originalLocale);
+            $translate->loadData(Area::AREA_FRONTEND, true);
+        }
     }
 
     #[ConfigFixture('customer/address/taxvat_show', 'opt', 'store', 'default')]
