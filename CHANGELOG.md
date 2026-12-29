@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 29 December 2026
+### Added
+- Document how to configure Italian address fields and mixed consumer/business checkout with Loki Checkout EU VAT 2.1.1 or later.
+
+### Fixed
+- Allow a Codice Fiscale beginning with `IT` without applying the Partita IVA input mask.
+
+### Security
+- Validate Partita IVA and Codice Fiscale formats on the server for Italian shipping and billing addresses. Reject invalid formats with a translated error.
+
 ## [0.0.1] - 27 November 2026
 ### Added
 - Italian address field labels, placeholders and input masks for the shipping and billing address
