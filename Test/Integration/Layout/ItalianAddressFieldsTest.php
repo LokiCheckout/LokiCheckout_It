@@ -76,7 +76,7 @@ class ItalianAddressFieldsTest extends TestCase
                     );
                     $renderedLabels = [];
                     foreach ($document->getElementsByTagName('label') as $label) {
-                        $renderedLabels[] = trim(rtrim(trim($label->textContent), '*'));
+                        $renderedLabels[] = trim(rtrim(trim($label->textContent, " \f\n\r\t\v\x00"), '*'), " \f\n\r\t\v\x00");
                     }
                     $this->assertContains(
                         $expectedLabel,
