@@ -33,6 +33,8 @@ Set **Number of Lines in a Street Address** (`customer/address/street_lines`) to
 
 Enable **Show VAT Number** (`customer/address/taxvat_show`) to display the address VAT field. For Italy it accepts an 11-digit Partita IVA, with or without the `IT` prefix, or a 16-character Codice Fiscale, including omocodia variants. The add-on itself checks the format, not check digits or registration status.
 
+For a mixed consumer/business checkout with `LokiCheckout_EuVat`, use an EU VAT version that supports mixed VAT and local tax identifiers. EU VAT `2.1.0` and earlier are not compatible with this setup. With a compatible version, a Codice Fiscale is stored unchanged and not sent to EU VAT services; a Partita IVA is stored with `IT` and follows the EU VAT add-on's configured validation rules.
+
 Leave Magento's native automatic VAT group assignment (`customer/create_account/auto_group_assign`) disabled when using the VAT field for personal tax codes. Magento's native validation does not distinguish a Codice Fiscale from a business VAT number.
 
 The add-on does not generate Italian electronic invoices or collect SDI recipient codes or PEC addresses.
