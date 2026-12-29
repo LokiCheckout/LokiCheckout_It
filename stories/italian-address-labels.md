@@ -12,12 +12,12 @@ status: complete
 
 ### when-country-is-italy
 
-**Given** the shipping or billing country is "Italy"  
-**When** the customer views the address form  
-**Then** the street fields are labelled "Street Name", "Housenumber" and "Addition"  
-**And** the postcode field is labelled "Postal code" with the placeholder "00184"  
-**And** the region field is labelled "Province"  
-**And** the telephone field has the placeholder "+39 312 345 6789".
+- **Given** the shipping or billing country is Italy and three street lines are enabled
+- **When** the customer views the address form
+- **Then** the street fields are labelled "Street Name", "Housenumber" and "Addition"
+- **And** the postcode field is labelled "Postal code" with the placeholder "00184"
+- **And** the region field is labelled "Province"
+- **And** the telephone field has the placeholder "+39 312 345 6789" when shown.
 
 ### when-switching-away-from-italy
 
@@ -34,4 +34,5 @@ status: complete
 
 ## Tests
 - `Test/Integration/Layout/ItalianAddressFieldsTest.php`
+- `Test/Playwright/billing-address-test.spec.ts`
 - `Test/Playwright/country-switch-test.spec.ts`

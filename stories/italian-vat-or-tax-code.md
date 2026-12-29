@@ -41,7 +41,24 @@ status: complete
 **When** the customer types a foreign VAT number like "DE123456789"  
 **Then** only the letters "DE" are kept.
 
+### when-saving-an-invalid-identifier
+
+- **Given** the shipping or billing country is Italy
+- **When** a value that does not match an Italian VAT number or tax code is submitted
+- **Then** checkout reports a format validation error
+- **And** it does not save the invalid value to the quote address.
+
+### when-placing-an-order-with-an-italian-identifier
+
+- **Given** checkout has saved an accepted identifier on an Italian quote address
+- **When** the customer places the order
+- **Then** the identifier is present on the corresponding order address.
+
 ## Tests
+- `Test/Eris/ItalianVatIdTest.php`
+- `Test/Integration/Checkout/ItalianVatIdOrderTest.php`
 - `Test/Integration/Layout/ItalianAddressFieldsTest.php`
+- `Test/Integration/Validator/ItalianVatIdComponentTest.php`
+- `Test/Playwright/billing-address-test.spec.ts`
 - `Test/Playwright/country-switch-test.spec.ts`
 - `Test/Playwright/input-mask-test.spec.ts`

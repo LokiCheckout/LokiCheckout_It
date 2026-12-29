@@ -4,9 +4,9 @@ status: complete
 
 # Italian postcode mask
 
-**As a** customer with an Italian address,  
-**I want to** be stopped from entering an invalid CAP,  
-**So that** my order is not shipped to a wrong address.
+- **As a** customer with an Italian address,
+- **I want to** type my CAP without accepting letters or extra digits,
+- **So that** I can enter a correctly formatted postal code.
 
 ## Acceptance Criteria
 
@@ -18,4 +18,5 @@ status: complete
 
 ## Tests
 - `Test/Integration/Layout/ItalianAddressFieldsTest.php`
+- `Test/Playwright/billing-address-test.spec.ts`
 - `Test/Playwright/input-mask-test.spec.ts`
