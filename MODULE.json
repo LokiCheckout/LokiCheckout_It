@@ -39,13 +39,15 @@
     ],
     "components": [
         "loki-checkout.billing.address.country_id",
-        "loki-checkout.shipping.address.country_id"
+        "loki-checkout.billing.address.vat_id",
+        "loki-checkout.shipping.address.country_id",
+        "loki-checkout.shipping.address.vat_id"
     ],
     "config": [],
     "tests": {
         "unit": 0,
-        "integration": 6,
-        "functional": 3
+        "integration": 11,
+        "functional": 6
     },
     "module_name": "LokiCheckout_It",
     "composer_name": "loki-checkout/magento2-it",
