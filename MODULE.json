@@ -60,7 +60,8 @@
     "skip_magento_versions": [],
     "skip_css_utils": false,
     "sequence": [
-        "LokiCheckout_Core"
+        "LokiCheckout_Core",
+        "Magento_Store"
     ],
     "phpcs_severity": "1",
     "phpstan_level": "5"
