@@ -5,3 +5,5 @@
 "Province","Provincia"
 "VAT number or tax code","Partita IVA o Codice Fiscale"
 "Enter a valid VAT number (IT12345678901) or tax code (RSSMRA85T10A562S)","Inserisci una Partita IVA (IT12345678901) o un Codice Fiscale (RSSMRA85T10A562S) validi"
+"VAT number","Partita IVA"
+"Enter a valid VAT number (IT12345678901)","Inserisci una Partita IVA valida (IT12345678901)"

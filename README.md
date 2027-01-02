@@ -37,6 +37,8 @@ For a mixed consumer/business checkout with `LokiCheckout_EuVat`, use an EU VAT 
 
 Leave Magento's native automatic VAT group assignment (`customer/create_account/auto_group_assign`) disabled when using the VAT field for personal tax codes. Magento's native validation does not distinguish a Codice Fiscale from a business VAT number.
 
+With `loki-checkout/magento2-tax-code-attribute` enabled and Italy among its countries, the Codice Fiscale has its own field. The VAT field is then labelled as VAT number and only accepts a newly entered Partita IVA; a Codice Fiscale saved earlier in that field stays accepted while unchanged.
+
 The add-on does not generate Italian electronic invoices or collect SDI recipient codes or PEC addresses.
 
 ## Current status

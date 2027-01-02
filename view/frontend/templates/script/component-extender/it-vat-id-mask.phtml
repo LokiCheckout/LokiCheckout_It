@@ -11,6 +11,23 @@
                 }
 
                 return 'aaaaaa**a**a***a';
+            },
+
+            // With a separate tax code field; a tax code which was saved before is left as it is
+            itVatOnlyMask(input) {
+                if (/^\d/.test(input)) {
+                    return '99999999999';
+                }
+
+                if (/^IT\d/i.test(input)) {
+                    return 'aa99999999999';
+                }
+
+                if (/^(it?)?$/i.test(input)) {
+                    return 'aa';
+                }
+
+                return 'aaaaaa**a**a***a';
             }
         }
     }, {when: component => component.fieldName === 'vat_id'});

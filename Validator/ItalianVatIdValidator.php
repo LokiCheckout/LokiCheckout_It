@@ -5,6 +5,7 @@ namespace LokiCheckout\It\Validator;
 use Loki\Components\Component\ComponentInterface;
 use Loki\Components\Validator\ValidatorInterface;
 use LokiCheckout\Core\Util\Component\AddressStateProvider;
+use LokiCheckout\It\Util\SeparateTaxCode;
 
 class ItalianVatIdValidator implements ValidatorInterface
 {
@@ -15,9 +16,11 @@ class ItalianVatIdValidator implements ValidatorInterface
 
     /**
      * @param AddressStateProvider $addressStateProvider
+     * @param SeparateTaxCode $separateTaxCode
      */
     public function __construct(
-        private readonly AddressStateProvider $addressStateProvider
+        private readonly AddressStateProvider $addressStateProvider,
+        private readonly SeparateTaxCode $separateTaxCode
     ) {
     }
 
@@ -38,7 +41,8 @@ class ItalianVatIdValidator implements ValidatorInterface
             return true;
         }
 
-        $countryId = (string)$this->addressStateProvider->getAddressState($component->getBlock())->get('country_id');
+        $addressState = $this->addressStateProvider->getAddressState($component->getBlock());
+        $countryId = (string)$addressState->get('country_id');
         if ($countryId !== 'IT') {
             return true;
         }
@@ -47,16 +51,37 @@ class ItalianVatIdValidator implements ValidatorInterface
             return [$this->getErrorMessage()];
         }
 
-        $vatId = strtoupper((string)preg_replace('/\s+/', '', $value));
+        $vatId = $this->normalize($value);
         if ($vatId === '') {
             return true;
         }
 
-        if (preg_match(self::VAT_NUMBER_PATTERN, $vatId) || preg_match(self::TAX_CODE_PATTERN, $vatId)) {
+        if (preg_match(self::VAT_NUMBER_PATTERN, $vatId)) {
             return true;
         }
 
-        return [$this->getErrorMessage()];
+        $isTaxCode = preg_match(self::TAX_CODE_PATTERN, $vatId) === 1;
+        if (false === $this->separateTaxCode->isActive()) {
+            return $isTaxCode ? true : [$this->getErrorMessage()];
+        }
+
+        // A tax code which was saved before the separate field existed must not block the checkout
+        if ($isTaxCode && $vatId === $this->normalize($addressState->get('vat_id'))) {
+            return true;
+        }
+
+        return [(string)__('Enter a valid VAT number (IT12345678901)')];
+    }
+
+    /**
+     * Strip whitespace and uppercase a value
+     *
+     * @param mixed $value
+     * @return string
+     */
+    private function normalize(mixed $value): string
+    {
+        return is_string($value) ? strtoupper((string)preg_replace('/\s+/', '', $value)) : '';
     }
 
     /**

@@ -62,3 +62,22 @@ status: complete
 - `Test/Playwright/billing-address-test.spec.ts`
 - `Test/Playwright/country-switch-test.spec.ts`
 - `Test/Playwright/input-mask-test.spec.ts`
+
+## With a separate tax code field
+
+Applies when `LokiCheckout_TaxCodeAttribute` is enabled and Italy is one of its countries.
+
+### when-the-tax-code-has-its-own-field
+
+- **Given** the country is "Italy"
+- **When** the customer views the address form
+- **Then** the VAT field is labelled "VAT number"
+- **And** a newly entered Codice Fiscale is rejected in it.
+
+### when-a-codice-fiscale-was-saved-before
+
+- **Given** the Italian address already holds a Codice Fiscale in the VAT field
+- **When** the value is left unchanged
+- **Then** it is accepted.
+
+Tests: `Test/Integration/TaxCode/SeparateTaxCodeTest.php`, `Test/Unit/Util/SeparateTaxCodeTest.php`.

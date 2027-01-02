@@ -12,6 +12,7 @@
         "loki-checkout/magento2-core": "^2.7.4",
         "loki/magento2-components": "^2.9",
         "magento/framework": "^103.0",
+        "magento/module-store": "^101.1",
         "php": ">=8.2 <8.6"
     },
     "require-dev": {
@@ -41,5 +42,8 @@
             "Test",
             "MODULE.json"
         ]
+    },
+    "suggest": {
+        "loki-checkout/magento2-tax-code-attribute": "Separate tax code field for Italian addresses"
     }
 }

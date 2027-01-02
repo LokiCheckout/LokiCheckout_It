@@ -8,6 +8,7 @@ use Eris\TestTrait;
 use Loki\Components\Component\ComponentInterface;
 use LokiCheckout\Core\Util\Component\AddressStateProvider;
 use LokiCheckout\Core\ViewModel\State\AddressStateInterface;
+use LokiCheckout\It\Util\SeparateTaxCode;
 use LokiCheckout\It\Validator\ItalianVatIdValidator;
 use Magento\Framework\View\Element\AbstractBlock;
 use PHPUnit\Framework\TestCase;
@@ -25,7 +26,7 @@ final class ItalianVatIdTest extends TestCase
         $address->method('get')->willReturn('IT');
         $provider = $this->createStub(AddressStateProvider::class);
         $provider->method('getAddressState')->willReturn($address);
-        $validator = new ItalianVatIdValidator($provider);
+        $validator = new ItalianVatIdValidator($provider, $this->createStub(SeparateTaxCode::class));
 
         $this->forAll(Generators::choose(0, 99999), Generators::choose(0, 999999))->then(
             function (int $first, int $last) use ($validator, $component): void {

@@ -3,6 +3,7 @@
     <module name="LokiCheckout_It">
         <sequence>
             <module name="LokiCheckout_Core"/>
+            <module name="Magento_Store"/>
         </sequence>
     </module>
 </config>
